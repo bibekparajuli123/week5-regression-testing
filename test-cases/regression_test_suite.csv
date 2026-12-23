@@ -1,0 +1,19 @@
+Test ID,Module,Test Scenario,Selection Rationale,Previous Result,Current Result,Status,Notes
+TC-01,Login,Log in with valid email and password,Entry point for account users; FIX-01 changed session tokens,Pass,Pass,Pass,User lands on home page
+TC-02,Login,Log in with wrong password,Basic access control,Pass,Pass,Pass,"Error shown, no session created"
+TC-03,Login,Lock account after 5 failed attempts,Security limit near the changed login code,Pass,Pass,Pass,Locked on 5th attempt
+TC-04,Login,Reset password using email link,Account recovery; creates a new session,Pass,Not run,Blocked,Staging mail server down
+TC-05,Session,"Log out, then press browser Back and open My Orders",FIX-01 changed how tokens are refreshed,Pass,Fail,Fail,BUG-015
+TC-06,Session,"Stay idle 20 minutes at checkout, then continue",Direct retest of FIX-01 (BUG-012),Fail,Pass,Pass,BUG-012 verified fixed
+TC-07,Cart,Add a product to the cart,Needed for every order,Pass,Pass,Pass,Item and price correct
+TC-08,Cart,Change item quantity and check total,FIX-03 changed total calculation,Pass,Pass,Pass,Total updates correctly
+TC-09,Coupon,Apply 10% coupon to a $59.99 cart,Direct retest of FIX-03 (BUG-014),Fail,Pass,Pass,Total is $53.99; BUG-014 verified fixed
+TC-10,Coupon,"Apply coupon, then reduce cart below $50 minimum",FIX-03 changed when the discount is calculated,Pass,Fail,Fail,BUG-016
+TC-11,Coupon,Apply an expired coupon,Invalid input on changed coupon logic,Pass,Pass,Pass,Coupon rejected
+TC-12,Checkout,Submit with a required address field empty,Checks validation before payment,Pass,Pass,Pass,Field error shown
+TC-13,Payment,Pay with a valid test card,Main revenue flow; FIX-02 changed the button,Pass,Pass,Pass,One payment recorded
+TC-14,Payment,Retry with a valid card after a decline,FIX-02 disables the button after a click,Pass,Fail,Fail,BUG-017
+TC-15,Payment,Double-click Place Order,Direct retest of FIX-02 (BUG-013),Fail,Pass,Pass,One order only; BUG-013 verified fixed
+TC-16,Orders,Check confirmation page and order history,Confirms the order was saved,Pass,Pass,Pass,Order ID and total match
+TC-17,Cart,Log out and log in; check saved cart,Cart is tied to the user session,Pass,Pass,Pass,Cart restored
+TC-18,Checkout,Complete an order as a guest,Checkout path without a login token,Pass,Pass,Pass,Order placed
